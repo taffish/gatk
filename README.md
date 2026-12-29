@@ -1,32 +1,33 @@
-# taf-gatk
+# GATK
 
-TAFFISH wrapper for [GATK](https://gatk.broadinstitute.org/), the Genome
-Analysis Toolkit 4 from the Broad Institute.
+GATK identifies, genotypes and filters germline and somatic variants in sequencing data.
 
-This repository packages upstream GATK 4.7.0.0 as a TAFFISH tool app. It uses
-the official `broadinstitute/gatk:4.7.0.0` Docker image as the runtime base and
-exposes the upstream `gatk` launcher through the versioned `taf-gatk` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `gatk` · `4.7.0.0-r1` · [Upstream](https://gatk.broadinstitute.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/gatk/4.7.0.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
 
 ```sh
 taf update
-taf install gatk
-```
-
-Install the exact release:
-
-```sh
 taf install gatk 4.7.0.0-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use a local reference FASTA named `ref.fa` in a writable directory with no existing `ref.dict`.
 
 ```sh
-taf install --from .
+taf-gatk-v4.7.0.0-r1 gatk CreateSequenceDictionary -R ref.fa -O ref.dict
 ```
+
+Inspect `ref.dict` for the sequence dictionary corresponding to `ref.fa`.
 
 ## Usage
 
@@ -167,7 +168,7 @@ taf-gatk gatk --list
 taf-gatk gatk ToolName --help
 ```
 
-## GATK 4.7.0.0 update
+### GATK 4.7.0.0 update
 
 This release upgrades HTSJDK to 5.0.0, Picard to 3.5.0, and GKL to 0.9.1.
 Upstream highlights include CRAM 3.1 writing, the new experimental
@@ -176,7 +177,60 @@ HaplotypeCaller ALT-read weighting, Funcotator MANE fixes, and
 SVConcordance/SVStratify improvements. Consult upstream help before using new
 experimental or model-specific options in production.
 
-## Package
+### TAFFISH help
+
+```sh
+taf-gatk-v4.7.0.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/gatk/4.7.0.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+A reference sequence dictionary (`.dict`) and a FASTA index are distinct files. Many analyses also require BAM indexes or external reference datasets. GATK 4.7 writes CRAM 3.1 by default.
+
+## Technical Details
+
+Release: [v4.7.0.0-r1](https://github.com/taffish/gatk/tree/v4.7.0.0-r1) · [Package manifest](https://github.com/taffish/gatk/blob/9dd30c6d5c6b971249944db807d6372048226029/taffish.toml) · Image: `ghcr.io/taffish/gatk:4.7.0.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [GATK](https://gatk.broadinstitute.org/), the Genome
+Analysis Toolkit 4 from the Broad Institute.
+
+This repository packages upstream GATK 4.7.0.0 as a TAFFISH tool app. It uses
+the official `broadinstitute/gatk:4.7.0.0` Docker image as the runtime base and
+exposes the upstream `gatk` launcher through the versioned `taf-gatk` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install gatk
+```
+
+Install the exact release:
+
+```sh
+taf install gatk 4.7.0.0-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: gatk
@@ -186,7 +240,10 @@ kind: tool
 image: ghcr.io/taffish/gatk:4.7.0.0-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile` using the official
 `broadinstitute/gatk:4.7.0.0` image as the base. The upstream tag is pinned by
@@ -259,7 +316,15 @@ Each smoke command is self-contained because the public index runs every
 `[smoke].test` entry in a fresh temporary container. No smoke entry depends on
 files created by an earlier entry.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Apache-2.0.
+
+### Upstream
 
 - Source: <https://github.com/broadinstitute/gatk>
 - Documentation: <https://gatk.broadinstitute.org/>
@@ -269,3 +334,7 @@ files created by an earlier entry.
 - Citation: McKenna et al. 2010
 - DOI: `10.1101/gr.107524.110`
 - PMID: `20644199`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
