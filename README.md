@@ -8,6 +8,15 @@ GATK identifies, genotypes and filters germline and somatic variants in sequenci
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+GATK 4.7.0.0 includes Broad's Linux amd64 runtime. Select a program after the launcher.
+
+- **Variant analysis** — `gatk` is the default. Tool names are subcommands of `gatk`. Use `gatk --list` for the full catalog.
+- **File utilities** — Bundled helpers include `samtools` for alignments, `bcftools` for variants, `bedtools` for intervals and `tabix` for indexing.
+
+Reference datasets are separate. GATK writes CRAM 3.1 by default.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
