@@ -2,9 +2,14 @@
 
 GATK identifies, genotypes and filters germline and somatic variants in sequencing data.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+GATK is developed by the [GATK project](https://gatk.broadinstitute.org/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `gatk` · `4.7.0.0-r1` · [Upstream](https://gatk.broadinstitute.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/gatk/4.7.0.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `gatk` · `4.7.0.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/gatk/4.7.0.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/gatk) and [GHCR](https://github.com/taffish/gatk/pkgs/container/gatk).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
